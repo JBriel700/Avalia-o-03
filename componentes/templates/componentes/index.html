@@ -3,6 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <title>Catálogo de Componentes</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        color: #333;
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #263746;
+    }
+
+    h2 {
+        color: #263746;
+        margin-top: 30px;
+    }
+
+    form {
+        background-color: white;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 150px;
+    }
+
+    button {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 4px;
+        background-color: #34495e;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #263746;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+    }
+
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background-color: #34495e;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    td button {
+        margin: 3px;
+    }
+
+    .disponivel {
+        color: #237a39;
+        font-weight: bold;
+    }
+
+    .indisponivel {
+        color: #b83232;
+        font-weight: bold;
+    }
+
+    .excluir {
+        background-color: #c0392b;
+    }
+
+    .excluir:hover {
+        background-color: #962d22;
+    }
+
+    #mensagem {
+        color: #c0392b;
+        font-weight: bold;
+    }
+</style>
 </head>
 <body>
 
@@ -74,6 +174,13 @@
             for (const valor of valores) {
                 const celula = document.createElement("td");
                 celula.textContent = valor;
+
+                if (valor === "Disponível") {
+                    celula.className = "disponivel";
+                } else if (valor === "Indisponível") {
+                    celula.className = "indisponivel";
+                }
+
                 linha.appendChild(celula);
             }
 
@@ -90,6 +197,7 @@
 
             const botaoExcluir = document.createElement("button");
             botaoExcluir.textContent = "Excluir";
+            botaoExcluir.className = "excluir";
             botaoExcluir.onclick = () =>
                 excluirComponente(componente.id);
 
