@@ -1,5 +1,5 @@
 import json
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.core.exceptions import ValidationError
 
@@ -73,6 +73,7 @@ def componentes(request):
     )
 
 
+@csrf_exempt
 def componente_detalhe(request, id):
     try:
         componente = Componente.objects.get(id=id)
@@ -81,4 +82,43 @@ def componente_detalhe(request, id):
             {"erro": "Componente não encontrado."}, status=404
         )
 
-    return JsonResponse(componente_para_dict(componente))
+    if request.method == "GET":
+        return JsonResponse(componente_para_dict(componente))
+
+    if request.method == "PUT":
+        try:
+            dados = json.loads(request.body)
+        except json.JSONDecodeError:
+            return JsonResponse(
+                {"erro": "JSON inválido."}, status=400
+            )
+
+        if not isinstance(dados, dict):
+            return JsonResponse(
+                {"erro": "Dados inválidos."}, status=400
+            )
+
+        componente.nome = dados.get("nome", componente.nome)
+        componente.fabricante = dados.get("fabricante", componente.fabricante)
+        componente.categoria = dados.get("categoria", componente.categoria)
+        componente.preco = dados.get("preco", componente.preco)
+        componente.disponivel = dados.get("disponivel", componente.disponivel)
+
+        try:
+            componente.full_clean()
+        except ValidationError:
+            return JsonResponse(
+                {"erro": "Dados inválidos."}, status=400
+            )
+
+        componente.save()
+
+        return JsonResponse(componente_para_dict(componente))
+
+    if request.method == "DELETE":
+        componente.delete()
+        return HttpResponse(status=204)
+
+    return JsonResponse(
+        {"erro": "Método não permitido."}, status=405
+    )
