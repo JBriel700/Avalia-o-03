@@ -74,11 +74,11 @@ e o usuário administrador.
 
 | Método | URL | Descrição | Respostas |
 |--------|-----|-----------|-----------|
-| GET | /api/componentes/ | Lista os componentes | 200 |
-| POST | /api/componentes/ | Cadastra um componente | 201, 400 |
-| GET | /api/componentes/<id>/ | Busca um componente | 200, 404 |
-| PUT | /api/componentes/<id>/ | Altera um componente | 200, 400, 404 |
-| DELETE | /api/componentes/<id>/ | Exclui um componente | 204, 404 |
+| GET | `/api/componentes/` | Lista os componentes | 200 |
+| POST | `/api/componentes/` | Cadastra um componente | 201, 400 |
+| GET | `/api/componentes/<id>/` | Busca um componente | 200, 404 |
+| PUT | `/api/componentes/<id>/` | Altera um componente | 200, 400, 404 |
+| DELETE | `/api/componentes/<id>/` | Exclui um componente | 204, 404 |
 
 ## Exemplo de componente em JSON
 
