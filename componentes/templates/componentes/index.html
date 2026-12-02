@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Componentes</title>
+</head>
+<body>
+
+    <h1>Catálogo de Componentes</h1>
+
+    <h2>Cadastrar componente</h2>
+
+    <form id="formulario">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome">
+
+        <label for="fabricante">Fabricante:</label>
+        <input type="text" id="fabricante">
+
+        <label for="categoria">Categoria:</label>
+        <input type="text" id="categoria">
+
+        <label for="preco">Preço:</label>
+        <input type="number" id="preco" step="0.01">
+
+        <label for="disponivel">Disponível:</label>
+        <input type="checkbox" id="disponivel" checked>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p id="mensagem"></p>
+
+    <h2>Componentes cadastrados</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Fabricante</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Disponibilidade</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody id="lista">
+        </tbody>
+    </table>
+
+</body>
+</html>

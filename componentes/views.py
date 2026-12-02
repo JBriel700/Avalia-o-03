@@ -2,7 +2,7 @@ import json
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.core.exceptions import ValidationError
-
+from django.shortcuts import render
 from .models import Componente
 
 
@@ -122,3 +122,6 @@ def componente_detalhe(request, id):
     return JsonResponse(
         {"erro": "Método não permitido."}, status=405
     )
+
+def pagina(request):
+    return render(request, "componentes/index.html")
